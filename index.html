@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zone A Auto Detailing | Seattle • Demo</title>
+  <meta name="description" content="Zone A Auto Detailing — Seattle’s 24/7 luxury detailing. Ceramic coating, mobile detailing, interior & exterior services, fleet cleaning. Demo website." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: '#0B0F14',
+            charcoal: '#121720',
+            ink: '#0E131A',
+            gold: {
+              DEFAULT: '#C6A15B',
+              soft: '#D6B77A',
+              deep: '#AE8A43'
+            }
+          },
+          boxShadow: {
+            luxe: '0 10px 30px rgba(0,0,0,0.35)',
+            gold: '0 8px 24px rgba(198,161,91,0.25)'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Playfair Display', 'serif']
+          },
+          backgroundImage: {
+            'hero-grad': 'radial-gradient(1200px 600px at 20% 10%, rgba(198,161,91,0.20), transparent 60%), radial-gradient(1000px 500px at 90% 30%, rgba(198,161,91,0.12), transparent 55%)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle animated shimmer for demo gallery */
+    .shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.06) 50%, transparent 100%);
+      animation: shimmer 2.5s infinite;
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+  </style>
+</head>
+<body class="bg-night text-slate-100 font-sans antialiased selection:bg-gold selection:text-ink">
+  <!-- Demo notice -->
+  <div class="bg-ink/70 border-b border-gold/30 text-center text-sm py-2">
+    <span class="px-3 py-1 rounded-full border border-gold/40 text-gold mr-2">Demo</span>
+    This is a preview. Bookings here are for demonstration only — no data is sent.
+  </div>
+
+  <!-- Header -->
+  <header class="relative bg-hero-grad">
+    <div class="absolute inset-0 pointer-events-none opacity-20" aria-hidden="true">
+      <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 600 300">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#C6A15B" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#C6A15B" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <circle cx="80" cy="40" r="120" fill="url(#g)"/>
+        <circle cx="520" cy="120" r="140" fill="url(#g)"/>
+      </svg>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between py-5">
+        <!-- Brand -->
+        <a href="#" class="group inline-flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold/40 grid place-items-center shadow-gold">
+            <span class="font-display text-gold text-xl leading-none">Z</span>
+          </div>
+          <div>
+            <div class="font-display text-xl tracking-wide">Zone A</div>
+            <div class="text-slate-300/80 text-xs">Auto Detailing • Seattle</div>
+          </div>
+        </a>
+        <!-- Nav -->
+        <nav class="hidden md:flex items-center gap-7 text-sm">
+          <a href="#services" class="hover:text-gold transition-colors">Services</a>
+          <a href="#pricing" class="hover:text-gold transition-colors">Packages</a>
+          <a href="#quote" class="hover:text-gold transition-colors">Quote</a>
+          <a href="#gallery" class="hover:text-gold transition-colors">Gallery</a>
+          <a href="#reviews" class="hover:text-gold transition-colors">Reviews</a>
+          <a href="#hours" class="hover:text-gold transition-colors">Hours & Location</a>
+          <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+        </nav>
+        <!-- CTAs -->
+        <div class="flex items-center gap-3">
+          <a href="tel:+12538862669" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 border border-gold/40 rounded-full text-sm hover:bg-gold/10 transition">
+            <span>Call 24/7</span>
+          </a>
+          <button id="openBooking" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-ink font-medium shadow-gold hover:bg-gold-soft transition">
+            Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-16 pt-8 md:pt-16">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="font-display text-4xl md:text-5xl lg:text-6xl leading-tight">
+            Seattle’s 24/7 Luxury Auto Detailing
+          </h1>
+          <p class="mt-4 text-slate-300/90 text-lg leading-relaxed">
+            Ceramic coating specialists. Mobile detailing to your driveway. Immaculate interiors. Flawless exteriors. White‑glove service, on your schedule.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <button id="openBooking2" class="px-6 py-3 rounded-full bg-gold text-ink font-medium shadow-gold hover:bg-gold-soft transition">Book Now</button>
+            <a href="tel:+12538862669" class="px-6 py-3 rounded-full bg-ink/70 border border-gold/40 hover:bg-ink transition">Call (253) 886‑2669</a>
+            <a href="https://www.google.com/maps?q=923%20S%20Doris%20St%2C%20Seattle%2C%20WA%2098108" target="_blank" class="px-6 py-3 rounded-full bg-ink/70 border border-gold/40 hover:bg-ink transition">Get Directions</a>
+          </div>
+          <div class="mt-6 flex gap-6 text-slate-300/80 text-sm">
+            <div class="flex items-center gap-2">
+              <span class="text-gold">★</span> 5‑Star Local
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-gold">🛡️</span> Fully Insured
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-gold">🌿</span> Eco‑Friendly
+            </div>
+          </div>
+        </div>
+        <!-- Hero Card -->
+        <div class="bg-ink/60 rounded-2xl border border-gold/20 p-6 md:p-8 shadow-luxe backdrop-blur">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-2xl">Concierge Detailing</h3>
+            <span class="text-gold text-sm border border-gold/40 rounded-full px-3 py-1">Open 24/7</span>
+          </div>
+          <p class="mt-2 text-slate-300/90">
+            From single vehicles to full fleets — we come to you, anywhere in Seattle.
+          </p>
+          <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+            <div class="bg-charcoal/60 rounded-xl p-4 border border-gold/10">
+              <div class="text-slate-300/80">Next available</div>
+              <div class="text-gold font-medium mt-1" id="nextSlot">Today, 2:00 PM</div>
+            </div>
+            <div class="bg-charcoal/60 rounded-xl p-4 border border-gold/10">
+              <div class="text-slate-300/80">Service area</div>
+              <div class="text-slate-100 mt-1">Seattle & nearby</div>
+            </div>
+          </div>
+          <div class="mt-6 flex gap-3">
+            <button id="openBooking3" class="flex-1 px-5 py-3 rounded-xl bg-gold text-ink font-medium hover:bg-gold-soft shadow-gold transition">Reserve a Slot</button>
+            <a href="#services" class="px-5 py-3 rounded-xl bg-transparent border border-gold/40 hover:bg-ink/60 transition">View Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- Services -->
+  <section id="services" class="relative py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl">Signature Services</h2>
+          <p class="mt-2 text-slate-300/90">Premium care, crafted for Seattle’s roads and weather.</p>
+        </div>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service Card Template (6 cards) -->
+        <div class="group bg-ink/60 border border-gold/20 rounded-2xl p-6 hover:border-gold/50 transition">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="text-gold text-2xl">✨</span>
+              <h3 class="font-display text-xl">Ceramic Coating in Seattle</h3>
+            </div>
+            <span class="text-gold/80 text-sm">From $699</span>
+          </div>
+          <p class="mt-2 text-slate-300/90">Long‑lasting gloss and protection with pro‑grade ceramic coatings.</p>
+          <div class="mt-4 hidden text-sm text-slate-300/90" data-service-details>
+            Includes decontamination, paint prep, and multi‑year protection options.
+          </div>
+          <div class="mt-5 flex gap-3">
+            <button class="toggle-details px-4 py-2 rounded-full border border-gold/40 hover:bg-ink transition text-sm">More details</button>
+            <button data-book="Ceramic Coating" class="px-4 py-2 rounded-full bg-gold text-ink text-sm font-medium hover:bg-gold-soft">Book</button>
+          </div>
+        </div>
+
+        <div class="group bg-ink/60 border border-gold/20 rounded-2xl p-6 hover:border-gold/50 transition">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="text-gold text-2xl">🚐</span>
+              <h3 class="font-display text-xl">Mobile Detailing in Seattle</h3>
+            </div>
+            <span class="text-gold/80 text-sm">From $189</span>
+          </div>
+          <p class="mt-2 text-slate-300/90">We come to your home or office — water and power ready.</p>
+          <div class="mt-4 hidden text-sm text-slate-300/90" data-service-details>
+            Exterior wash, wheel care, interior vacuum and wipe‑down. Add‑ons available.
+          </div>
+          <div class="mt-5 flex gap-3">
+            <button class="toggle-details px-4 py-2 rounded-full border border-gold/40 hover:bg-ink transition text-sm">More details</button>
+            <button data-book="Mobile Detailing" class="px-4 py-2 rounded-full bg-gold text-ink text-sm font-medium hover:bg-gold-soft">Book</button>
+          </div>
+        </div>
+
+        <div class="group bg-ink/60 border border-gold/20 rounded-2xl p-6 hover:border-gold/50 transition">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="text-gold text-2xl">🗓️</span>
+              <h3 class="font-display text-xl">Monthly Detail Service in Seattle</h3>
+            </div>
+            <span class="text-gold/80 text-sm">From $129/mo</span>
+          </div>
+          <p class="mt-2 text-slate-300/90">Keep it pristine year‑round with scheduled care.</p>
+          <div class="mt-4 hidden text-sm text-slate-300/90" data-service-details>
+            Custom plan for your needs — interior refresh and exterior maintenance.
+          </div>
+          <div class="mt-5 flex gap-3">
+            <button class="toggle-details px-4 py-2 rounded-full border border-gold/40 hover:bg-ink transition text-sm">More details</button>
+            <button data-book="Monthly Detail Service" class="px-4 py-2 rounded-full bg-gold text-ink text-sm font-medium hover:bg-gold-soft">Book</button>
+          </div>
+        </div>
+
+        <div class="group bg-ink/60 border border-gold/20 rounded-2xl p-6 hover:border-gold/50 transition">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="text-gold text-2xl">🚘</span>
+              <h3 class="font-display text-xl">Exterior Detailing in Seattle</h3>
+            </div>
+            <span class="text-gold/80 text-sm">From $149</span>
+          </div>
+          <p class="mt-2 text-slate-300/90">Paint‑safe wash, decontamination, and high‑gloss finish.</p>
+          <div class="mt-4 hidden text-sm text-slate-300/90" data-service-details>
+            Hand wash, clay bar, sealant application; upgrades for polish available.
+          </div>
+          <div class="mt-5 flex gap-3">
+            <button class="toggle-details px-4 py-2 rounded-full border border-gold/40 hover:bg-ink transition text-sm">More details</button>
+            <button data-book="Exterior Detailing" class="px-4 py-2 rounded-full bg-gold text-ink text-sm font-medium hover:bg-gold-soft">Book</button>
+          </div>
+        </div>
+
+        <div class="group bg-ink/60 border border-gold/20 rounded-2xl p-6 hover:border-gold/50 transition">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="text-gold text-2xl">🏢</span>
+              <h3 class="font-display text-xl">Fleet Cleaning Services in Seattle</h3>
+            </div>
+            <span class="text-gold/80 text-sm">Custom</span>
+          </div>
+          <p class="mt-2 text-slate-300/90">Reliable, scalable programs for dealerships and businesses.</p>
+          <div class="mt-4 hidden text-sm text-slate-300/90" data-service-details>
+            On‑site teams, flexible hours, invoicing and reporting available.
+          </div>
+          <div class="mt-5 flex gap-3">
+            <button class="toggle-details px-4 py-2 rounded-full border border-gold/40 hover:bg-ink transition text-sm">More details</button>
+            <button data-book="Fleet Cleaning Services" class="px-4 py-2 rounded-full bg-gold text-ink text-sm font-medium hover:bg-gold-soft">Book</button>
+          </div>
+        </div>
+
+        <div class="group bg-ink/60 border border-gold/20 rounded-2xl p-6 hover:border-gold/50 transition">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="text-gold text-2xl">🧼</span>
+              <h3 class="font-display text-xl">Interior Detailing in Seattle</h3>
+            </div>
+            <span class="text-gold/80 text-sm">From $159</span>
+          </div>
+          <p class="mt-2 text-slate-300/90">Deep clean for seats, carpets, leather, and touchpoints.</p>
+          <div class="mt-4 hidden text-sm text-slate-300/90" data-service-details>
+            Steam clean, stain treatment, leather conditioning, odor neutralization.
+          </div>
+          <div class="mt-5 flex gap-3">
+            <button class="toggle-details px-4 py-2 rounded-full border border-gold/40 hover:bg-ink transition text-sm">More details</button>
+            <button data-book="Interior Detailing" class="px-4 py-2 rounded-full bg-gold text-ink text-sm font-medium hover:bg-gold-soft">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages / Pricing -->
+  <section id="pricing" class="relative py-16 md:py-20 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl">Curated Packages</h2>
+          <p class="mt-2 text-slate-300/90">Transparent, premium options. Tailored upgrades available.</p>
+        </div>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Package cards -->
+        <div class="bg-ink/70 rounded-2xl border border-gold/20 p-6 hover:border-gold/50 transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl">Express Mobile</h3>
+            <span class="text-gold font-medium">$189</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300/90">
+            <li>• Exterior wash & dry</li>
+            <li>• Wheels & tires dressed</li>
+            <li>• Interior vacuum & wipe</li>
+          </ul>
+          <button data-book="Express Mobile" class="mt-5 w-full px-4 py-3 rounded-xl bg-gold text-ink font-medium hover:bg-gold-soft">Book this</button>
+        </div>
+
+        <div class="bg-ink/70 rounded-2xl border border-gold/20 p-6 hover:border-gold/50 transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl">Interior Refresh</h3>
+            <span class="text-gold font-medium">$159</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300/90">
+            <li>• Steam clean & sanitize</li>
+            <li>• Fabric & leather care</li>
+            <li>• Odor neutralization</li>
+          </ul>
+          <button data-book="Interior Refresh" class="mt-5 w-full px-4 py-3 rounded-xl bg-gold text-ink font-medium hover:bg-gold-soft">Book this</button>
+        </div>
+
+        <div class="bg-ink/70 rounded-2xl border border-gold/20 p-6 hover:border-gold/50 transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl">Full Detail</h3>
+            <span class="text-gold font-medium">$329</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300/90">
+            <li>• Deep interior & exterior</li>
+            <li>• Clay bar & sealant</li>
+            <li>• Trim & glass treatment</li>
+          </ul>
+          <button data-book="Full Detail" class="mt-5 w-full px-4 py-3 rounded-xl bg-gold text-ink font-medium hover:bg-gold-soft">Book this</button>
+        </div>
+
+        <div class="bg-ink/70 rounded-2xl border border-gold/20 p-6 hover:border-gold/50 transition relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl">Ceramic Pro</h3>
+            <span class="text-gold font-medium">From $699</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300/90">
+            <li>• Multi‑year protection</li>
+            <li>• Silky gloss finish</li>
+            <li>• Easier maintenance</li>
+          </ul>
+          <button data-book="Ceramic Pro" class="mt-5 w-full px-4 py-3 rounded-xl bg-gold text-ink font-medium hover:bg-gold-soft">Book this</button>
+          <div class="absolute right-4 top-4 text-xs text-ink bg-gold/90 px-2 py-1 rounded-full">Popular</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="relative py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl">Before & After (Demo)</h2>
+          <p class="mt-2 text-slate-300/90">Illustrative examples. Replace with your photos anytime.</p>
+        </div>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <!-- Demo tiles -->
+        <div class="rounded-2xl overflow-hidden border border-gold/20 bg-ink/60">
+          <div class="h-48 shimmer grid place-items-center text-6xl">🚘</div>
+          <div class="p-5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-lg">Exterior Revival</h4>
+              <span class="text-gold text-sm">Before/After</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-300/90">Gloss restored. Swirls minimized. Protected shine.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-gold/20 bg-ink/60">
+          <div class="h-48 shimmer grid place-items-center text-6xl">🧼</div>
+          <div class="p-5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-lg">Interior Renewal</h4>
+              <span class="text-gold text-sm">Before/After</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-300/90">Deep clean, fresh scent, pristine touchpoints.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-gold/20 bg-ink/60">
+          <div class="h-48 shimmer grid place-items-center text-6xl">✨</div>
+          <div class="p-5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-lg">Ceramic Finish</h4>
+              <span class="text-gold text-sm">Before/After</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-300/90">Silky gloss, hydrophobic, long‑term protection.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="relative py-16 md:py-20 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl">Kind Words</h2>
+          <p class="mt-2 text-slate-300/90">Trusted by Seattle drivers and businesses.</p>
+        </div>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-gold/20 bg-ink/60 p-6">
+          <div class="text-gold">★★★★★</div>
+          <p class="mt-3 text-slate-100">They made my SUV look brand new. On time, professional, and meticulous.</p>
+          <div class="mt-4 text-sm text-slate-300/90">— Alex R.</div>
+        </div>
+        <div class="rounded-2xl border border-gold/20 bg-ink/60 p-6">
+          <div class="text-gold">★★★★★</div>
+          <p class="mt-3 text-slate-100">Ceramic coating was worth it. The shine and water beading are unreal.</p>
+          <div class="mt-4 text-sm text-slate-300/90">— Priya S.</div>
+        </div>
+        <div class="rounded-2xl border border-gold/20 bg-ink/60 p-6">
+          <div class="text-gold">★★★★★</div>
+          <p class="mt-3 text-slate-100">Great monthly service — my car stays spotless without me lifting a finger.</p>
+          <div class="mt-4 text-sm text-slate-300/90">— Jordan K.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours & Location -->
+  <section id="hours" class="relative py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-2 gap-10">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl">Hours & Location</h2>
+          <p class="mt-2 text-slate-300/90">We’re open around the clock for your convenience.</p>
+          <div class="mt-6 rounded-2xl border border-gold/20 bg-ink/60 p-6">
+            <dl class="grid grid-cols-2 gap-y-3 text-slate-100">
+              <div class="flex justify-between col-span-2 sm:col-span-1"><dt>Monday</dt><dd class="text-slate-300/90">Open 24 hours</dd></div>
+              <div class="flex justify-between col-span-2 sm:col-span-1"><dt>Tuesday</dt><dd class="text-slate-300/90">Open 24 hours</dd></div>
+              <div class="flex justify-between col-span-2 sm:col-span-1"><dt>Wednesday</dt><dd class="text-slate-300/90">Open 24 hours</dd></div>
+              <div class="flex justify-between col-span-2 sm:col-span-1"><dt>Thursday</dt><dd class="text-slate-300/90">Open 24 hours</dd></div>
+              <div class="flex justify-between col-span-2 sm:col-span-1"><dt>Friday</dt><dd class="text-slate-300/90">Open 24 hours</dd></div>
+              <div class="flex justify-between col-span-2 sm:col-span-1"><dt>Saturday</dt><dd class="text-slate-300/90">Open 24 hours</dd></div>
+              <div class="flex justify-between col-span-2 sm:col-span-1"><dt>Sunday</dt><dd class="text-slate-300/90">Open 24 hours</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl">Visit or Contact</h3>
+          <div class="mt-4 space-y-4">
+            <div class="rounded-2xl border border-gold/20 bg-ink/60 p-6">
+              <div class="text-slate-300/90">Address</div>
+              <a target="_blank" href="https://www.google.com/maps?q=923%20S%20Doris%20St%2C%20Seattle%2C%20WA%2098108" class="mt-1 inline-block text-slate-100 hover:text-gold transition">
+                923 S Doris St, Seattle, WA 98108
+              </a>
+            </div>
+            <div class="rounded-2xl border border-gold/20 bg-ink/60 p-6">
+              <div class="text-slate-300/90">Phone</div>
+              <a href="tel:+12538862669" class="mt-1 inline-block text-slate-100 hover:text-gold transition">(253) 886‑2669</a>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <a href="tel:+12538862669" class="px-4 py-2 rounded-full bg-gold text-ink text-sm font-medium hover:bg-gold-soft">Call Now</a>
+                <a href="sms:+12538862669" class="px-4 py-2 rounded-full border border-gold/40 hover:bg-ink transition text-sm">Text Us</a>
+                <a href="mailto:hello@example.com" class="px-4 py-2 rounded-full border border-gold/40 hover:bg-ink transition text-sm">Email</a>
+              </div>
+              <p class="mt-2 text-xs text-slate-400/80">Email shown for demo — replace with your inbox.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Quote Estimator -->
+  <section id="quote" class="relative py-16 md:py-20 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl">Quick Quote Estimator</h2>
+          <p class="mt-2 text-slate-300/90">See an instant estimate. Final pricing confirmed by our team.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid lg:grid-cols-3 gap-6">
+        <!-- Estimator Panel -->
+        <div class="lg:col-span-2 rounded-2xl border border-gold/20 bg-ink/60 p-6">
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm text-slate-300/90 mb-1">Service</label>
+              <select id="qService" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/50">
+                <option value="express">Express Mobile</option>
+                <option value="interior">Interior Detailing</option>
+                <option value="exterior">Exterior Detailing</option>
+                <option value="full">Full Detail</option>
+                <option value="ceramic">Ceramic Coating</option>
+                <option value="fleet">Fleet Cleaning</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm text-slate-300/90 mb-1">Vehicle Size</label>
+              <select id="qSize" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/50">
+                <option value="sedan">Sedan / Coupe</option>
+                <option value="suv">SUV / Crossover</option>
+                <option value="truck">Truck / Minivan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm text-slate-300/90 mb-1">Condition</label>
+              <select id="qCondition" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/50">
+                <option value="light">Light (well kept)</option>
+                <option value="average">Average</option>
+                <option value="heavy">Heavy (pets, sand, stains)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm text-slate-300/90 mb-1">Add‑ons</label>
+              <div class="grid grid-cols-2 gap-2 text-sm">
+                <label class="flex items-center gap-2"><input type="checkbox" value="engine" class="qAddon"> Engine bay</label>
+                <label class="flex items-center gap-2"><input type="checkbox" value="pet" class="qAddon"> Pet hair</label>
+                <label class="flex items-center gap-2"><input type="checkbox" value="odor" class="qAddon"> Odor treatment</label>
+                <label class="flex items-center gap-2"><input type="checkbox" value="headlights" class="qAddon"> Headlight restore</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 grid md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm text-slate-300/90 mb-1">Mobile Service</label>
+              <div class="flex gap-3">
+                <button data-mobile="yes" class="qMobile px-4 py-2 rounded-xl bg-ink/70 border border-gold/30 hover:bg-ink">Yes</button>
+                <button data-mobile="no" class="qMobile px-4 py-2 rounded-xl bg-ink/70 border border-gold/30 hover:bg-ink">No</button>
+              </div>
+              <p class="mt-2 text-xs text-slate-400/90">Choosing mobile adds a small convenience fee.</p>
+            </div>
+            <div>
+              <label class="block text-sm text-slate-300/90 mb-1">Urgency</label>
+              <input type="range" id="qUrgency" min="0" max="2" value="0" class="w-full">
+              <div class="flex justify-between text-xs text-slate-400/90 mt-1"><span>Flexible</span><span>Normal</span><span>Urgent</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Panel -->
+        <div class="rounded-2xl border border-gold/20 bg-ink/60 p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-slate-300/90 text-sm">Estimated Total</div>
+              <div id="qTotal" class="font-display text-3xl mt-1">$189</div>
+            </div>
+            <div class="text-right">
+              <div class="text-slate-300/90 text-sm">Range</div>
+              <div id="qRange" class="text-lg mt-1 text-slate-100">$170 – $210</div>
+            </div>
+          </div>
+          <div class="mt-4 text-xs text-slate-400/90">This is a demo estimate. Final price may vary after inspection.</div>
+          <div class="mt-6 grid gap-2 text-sm" id="qBreakdown">
+            <!-- Filled by script -->
+          </div>
+          <div class="mt-6 flex flex-col gap-3">
+            <button id="qBook" class="px-5 py-3 rounded-xl bg-gold text-ink font-medium hover:bg-gold-soft">Book with this estimate</button>
+            <button id="qShare" class="px-5 py-3 rounded-xl bg-ink/70 border border-gold/30 hover:bg-ink">Share via text</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section id="contact" class="relative py-16 md:py-20 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl">Ready for a showroom shine?</h2>
+          <p class="mt-3 text-slate-300/90">Tap “Book Now” to reserve a time in seconds, or call us for immediate assistance.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button id="openBooking4" class="px-6 py-3 rounded-full bg-gold text-ink font-medium hover:bg-gold-soft shadow-gold">Book Now</button>
+            <a href="tel:+12538862669" class="px-6 py-3 rounded-full border border-gold/40 hover:bg-ink transition">Call 24/7</a>
+            <a target="_blank" href="https://www.google.com/maps?q=923%20S%20Doris%20St%2C%20Seattle%2C%20WA%2098108" class="px-6 py-3 rounded-full border border-gold/40 hover:bg-ink transition">Directions</a>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-gold/20 bg-ink/60 p-6">
+          <div class="flex items-center gap-3">
+            <span class="text-gold text-2xl">📅</span>
+            <div>
+              <div class="font-display text-xl">Quick Booking (Demo)</div>
+              <div class="text-slate-300/90 text-sm">No account needed. Takes under a minute.</div>
+            </div>
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
+            <button data-book="Express Mobile" class="px-3 py-2 rounded-xl bg-ink/70 border border-gold/30 hover:bg-ink">Express Mobile</button>
+            <button data-book="Interior Detailing" class="px-3 py-2 rounded-xl bg-ink/70 border border-gold/30 hover:bg-ink">Interior</button>
+            <button data-book="Exterior Detailing" class="px-3 py-2 rounded-xl bg-ink/70 border border-gold/30 hover:bg-ink">Exterior</button>
+            <button data-book="Ceramic Coating" class="px-3 py-2 rounded-xl bg-ink/70 border border-gold/30 hover:bg-ink">Ceramic</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gold/20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-10">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gold/20 border border-gold/40 grid place-items-center"><span class="font-display text-gold">Z</span></div>
+            <div class="font-display text-lg">Zone A Auto Detailing</div>
+          </div>
+          <p class="mt-3 text-slate-300/90 text-sm">Seattle, WA • Mobile & In‑Shop</p>
+        </div>
+        <div>
+          <div class="text-slate-300/90 text-sm">Address</div>
+          <a target="_blank" href="https://www.google.com/maps?q=923%20S%20Doris%20St%2C%20Seattle%2C%20WA%2098108" class="block mt-1 hover:text-gold transition text-sm">923 S Doris St, Seattle, WA 98108</a>
+          <div class="mt-3 text-slate-300/90 text-sm">Phone</div>
+          <a href="tel:+12538862669" class="block mt-1 hover:text-gold transition text-sm">(253) 886‑2669</a>
+        </div>
+        <div class="text-sm">
+          <div class="text-slate-300/90">Quick Links</div>
+          <div class="mt-2 flex flex-wrap gap-3">
+            <a href="#services" class="hover:text-gold transition">Services</a>
+            <a href="#pricing" class="hover:text-gold transition">Packages</a>
+            <a href="#reviews" class="hover:text-gold transition">Reviews</a>
+            <a href="#hours" class="hover:text-gold transition">Hours</a>
+            <a href="#contact" class="hover:text-gold transition">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400/90">
+        <div>© <span id="year"></span> Zone A Auto Detailing • Demo site</div>
+        <div>This demo shows design and flow only. Replace contact details and pricing as needed.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Call on Mobile -->
+  <a href="tel:+12538862669" class="fixed sm:hidden bottom-5 right-5 z-40 px-5 py-3 rounded-full bg-gold text-ink font-medium shadow-gold">Call Now</a>
+
+  <!-- Booking Modal (Demo) -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="relative max-w-xl mx-auto mt-16 mb-10 bg-ink/90 border border-gold/30 rounded-2xl shadow-luxe">
+      <div class="p-6 md:p-8">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-xs text-slate-300/80 border border-gold/30 inline-block px-2 py-1 rounded-full">Demo</div>
+            <h3 class="font-display text-2xl mt-2">Reserve Your Detailing</h3>
+            <p class="text-slate-300/90 text-sm mt-1">This booking is for demonstration only — no data is sent.</p>
+          </div>
+          <button id="closeBooking" class="text-slate-300/70 hover:text-slate-100 text-xl leading-none">×</button>
+        </div>
+
+        <!-- Form -->
+        <form id="bookingForm" class="mt-6 space-y-4">
+          <div>
+            <label class="block text-sm text-slate-300/90 mb-1">Service</label>
+            <select id="serviceField" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/50">
+              <option>Ceramic Coating</option>
+              <option>Mobile Detailing</option>
+              <option>Monthly Detail Service</option>
+              <option>Exterior Detailing</option>
+              <option>Fleet Cleaning Services</option>
+              <option>Interior Detailing</option>
+              <option>Express Mobile</option>
+              <option>Interior Refresh</option>
+              <option>Full Detail</option>
+              <option>Ceramic Pro</option>
+            </select>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm text-slate-300/90 mb-1">Preferred Date</label>
+              <input id="dateField" type="date" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/50" required>
+            </div>
+            <div>
+              <label class="block text-sm text-slate-300/90 mb-1">Time</label>
+              <input id="timeField" type="time" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/50" required>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm text-slate-300/90 mb-1">Name</label>
+              <input id="nameField" type="text" placeholder="Your name" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/50" required>
+            </div>
+            <div>
+              <label class="block text-sm text-slate-300/90 mb-1">Phone</label>
+              <input id="phoneField" type="tel" placeholder="(253) 000‑0000" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/50" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm text-slate-300/90 mb-1">Notes</label>
+            <textarea id="notesField" rows="3" placeholder="Vehicle make/model, location, and any requests…" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/50"></textarea>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between">
+            <div class="text-xs text-slate-400/90">By submitting, you agree this is a demo only.</div>
+            <button type="submit" class="px-6 py-3 rounded-full bg-gold text-ink font-medium hover:bg-gold-soft shadow-gold">Confirm Demo Booking</button>
+          </div>
+        </form>
+
+        <!-- Success -->
+        <div id="bookingSuccess" class="mt-6 hidden">
+          <div class="rounded-xl border border-gold/30 bg-ink/70 p-5">
+            <div class="flex items-start gap-3">
+              <div class="text-2xl">✅</div>
+              <div>
+                <div class="font-display text-xl">Booking Received (Demo)</div>
+                <p class="text-slate-300/90 mt-1 text-sm">Thanks! Here’s your summary. In a real site, this would be sent to the team instantly.</p>
+                <div id="bookingSummary" class="mt-3 text-sm text-slate-100"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-5 flex justify-end">
+            <button id="closeAfterSuccess" class="px-5 py-3 rounded-xl bg-ink/70 border border-gold/40 hover:bg-ink transition">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Helpers
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Next slot (simple demo logic)
+    const next = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const hours = next.getHours();
+    const roundedHour = (hours + (next.getMinutes() > 30 ? 2 : 1));
+    next.setHours(roundedHour, 0, 0, 0);
+    const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const ampm = next.getHours() >= 12 ? 'PM' : 'AM';
+    const hr12 = ((next.getHours() + 11) % 12) + 1;
+    $('#nextSlot').textContent = (new Date().toDateString() === next.toDateString() ? 'Today' : dayNames[next.getDay()]) + `, ${hr12}:${pad(next.getMinutes())} ${ampm}`;
+
+    // Toggle service details
+    $$('.toggle-details').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.group');
+        const details = card.querySelector('[data-service-details]');
+        if (details) {
+          details.classList.toggle('hidden');
+          btn.textContent = details.classList.contains('hidden') ? 'More details' : 'Hide details';
+        }
+      });
+    });
+
+    // Booking modal controls
+    const bookingModal = $('#bookingModal');
+    const openers = ['#openBooking', '#openBooking2', '#openBooking3', '#openBooking4'].map(id => $(id)).filter(Boolean);
+
+    const openBooking = (prefillService) => {
+      bookingModal.classList.remove('hidden');
+      $('#bookingForm').classList.remove('hidden');
+      $('#bookingSuccess').classList.add('hidden');
+      if (prefillService) {
+        const serviceField = $('#serviceField');
+        let matched = false;
+        [...serviceField.options].forEach((opt, i) => {
+          if (opt.text.toLowerCase().includes(prefillService.toLowerCase())) {
+            serviceField.selectedIndex = i;
+            matched = true;
+          }
+        });
+        if (!matched) serviceField.value = serviceField.options[0].value;
+      }
+      // Prefill date/time for convenience
+      const today = new Date();
+      const iso = today.toISOString().slice(0,10);
+      $('#dateField').value = iso;
+      $('#timeField').value = "14:00";
+    };
+    openers.forEach(btn => btn && btn.addEventListener('click', () => openBooking()));
+
+    // Open from "Book" buttons with prefill
+    $$('[data-book]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const svc = btn.getAttribute('data-book');
+        openBooking(svc);
+      });
+    });
+
+    // Close modal
+    $('#closeBooking').addEventListener('click', () => bookingModal.classList.add('hidden'));
+    $('#closeAfterSuccess').addEventListener('click', () => bookingModal.classList.add('hidden'));
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) bookingModal.classList.add('hidden');
+    });
+
+    // Form submission (demo only)
+    $('#bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const summary = {
+        service: $('#serviceField').value,
+        date: $('#dateField').value,
+        time: $('#timeField').value,
+        name: $('#nameField').value,
+        phone: $('#phoneField').value,
+        notes: $('#notesField').value
+      };
+      // Save to localStorage (demo)
+      localStorage.setItem('zonea_demo_booking', JSON.stringify(summary));
+
+      // Show summary
+      const lines = [
+        `<div><span class="text-slate-300/80">Service:</span> ${summary.service}</div>`,
+        `<div><span class="text-slate-300/80">When:</span> ${summary.date} at ${summary.time}</div>`,
+        `<div><span class="text-slate-300/80">Name:</span> ${summary.name}</div>`,
+        `<div><span class="text-slate-300/80">Phone:</span> ${summary.phone}</div>`,
+        summary.notes ? `<div class="mt-2"><span class="text-slate-300/80">Notes:</span> ${summary.notes}</div>` : ''
+      ].join('');
+      $('#bookingSummary').innerHTML = lines;
+
+      // Swap views
+      $('#bookingForm').classList.add('hidden');
+      $('#bookingSuccess').classList.remove('hidden');
+    });
+
+    // Smooth scroll for in-page links
+    $$('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Quick Quote Estimator Logic
+    const pricing = {
+      base: {
+        express: 189,
+        interior: 159,
+        exterior: 149,
+        full: 329,
+        ceramic: 699,
+        fleet: 0 // custom
+      },
+      size: { sedan: 0, suv: 30, truck: 60 },
+      condition: { light: 0, average: 25, heavy: 80 },
+      addons: { engine: 40, pet: 50, odor: 35, headlights: 60 },
+      mobileFee: 25,
+      urgency: [0, 20, 50]
+    };
+
+    const qEls = {
+      service: $('#qService'),
+      size: $('#qSize'),
+      condition: $('#qCondition'),
+      addons: $$('.qAddon'),
+      mobileBtns: $$('.qMobile'),
+      urgency: $('#qUrgency'),
+      total: $('#qTotal'),
+      range: $('#qRange'),
+      breakdown: $('#qBreakdown')
+    };
+
+    let mobileSelected = null; // none by default
+
+    function calcQuote() {
+      const svc = qEls.service?.value || 'express';
+      const base = pricing.base[svc];
+      let total = base;
+      const lines = [];
+
+      if (svc === 'fleet') {
+        qEls.total.textContent = 'Custom';
+        qEls.range.textContent = 'Contact us for a tailored quote';
+        qEls.breakdown.innerHTML = '<div>Fleet programs vary by volume and frequency.</div>';
+        return;
+      }
+
+      lines.push(`<div class="flex justify-between"><span>Base (${qEls.service.options[qEls.service.selectedIndex].text})</span><span>$${base}</span></div>`);
+
+      const sizeAdj = pricing.size[qEls.size?.value || 'sedan'];
+      if (sizeAdj) {
+        total += sizeAdj;
+        lines.push(`<div class="flex justify-between"><span>Vehicle size</span><span>+$${sizeAdj}</span></div>`);
+      }
+
+      const condAdj = pricing.condition[qEls.condition?.value || 'light'];
+      if (condAdj) {
+        total += condAdj;
+        lines.push(`<div class="flex justify-between"><span>Condition</span><span>+$${condAdj}</span></div>`);
+      }
+
+      let addonTotal = 0;
+      qEls.addons?.forEach(cb => {
+        if (cb.checked) addonTotal += pricing.addons[cb.value] || 0;
+      });
+      if (addonTotal) {
+        total += addonTotal;
+        lines.push(`<div class="flex justify-between"><span>Add‑ons</span><span>+$${addonTotal}</span></div>`);
+      }
+
+      if (mobileSelected === 'yes') {
+        total += pricing.mobileFee;
+        lines.push(`<div class="flex justify-between"><span>Mobile service</span><span>+$${pricing.mobileFee}</span></div>`);
+      }
+
+      const urgAdj = pricing.urgency[qEls.urgency?.value ? Number(qEls.urgency.value) : 0];
+      if (urgAdj) {
+        total += urgAdj;
+        lines.push(`<div class="flex justify-between"><span>Urgency</span><span>+$${urgAdj}</span></div>`);
+      }
+
+      const low = Math.max(0, Math.round(total * 0.9));
+      const high = Math.round(total * 1.1);
+      qEls.total.textContent = `$${total}`;
+      qEls.range.textContent = `$${low} – $${high}`;
+      qEls.breakdown.innerHTML = lines.join('');
+    }
+
+    // Set mobile buttons state
+    qEls.mobileBtns?.forEach(btn => {
+      btn.addEventListener('click', () => {
+        mobileSelected = btn.getAttribute('data-mobile');
+        qEls.mobileBtns.forEach(b => b.classList.remove('ring-2', 'ring-gold'));
+        btn.classList.add('ring-2', 'ring-gold');
+        calcQuote();
+      });
+    });
+
+    // Bind updates
+    ['change', 'input'].forEach(ev => {
+      qEls.service?.addEventListener(ev, calcQuote);
+      qEls.size?.addEventListener(ev, calcQuote);
+      qEls.condition?.addEventListener(ev, calcQuote);
+      qEls.urgency?.addEventListener(ev, calcQuote);
+    });
+    qEls.addons?.forEach(cb => cb.addEventListener('change', calcQuote));
+
+    // Actions
+    $('#qBook')?.addEventListener('click', () => {
+      // Prefill booking with chosen service
+      const map = {
+        express: 'Express Mobile', interior: 'Interior Detailing', exterior: 'Exterior Detailing', full: 'Full Detail', ceramic: 'Ceramic Coating', fleet: 'Fleet Cleaning Services'
+      };
+      openBooking(map[qEls.service.value] || 'Express Mobile');
+      // Add note about estimate
+      const note = `Estimated total: ${qEls.total.textContent} (Range ${qEls.range.textContent})`;
+      $('#notesField').value = note + (qEls.size ? `\nSize: ${qEls.size.options[qEls.size.selectedIndex].text}` : '') + (qEls.condition ? `\nCondition: ${qEls.condition.options[qEls.condition.selectedIndex].text}` : '');
+    });
+
+    $('#qShare')?.addEventListener('click', () => {
+      const text = `Zone A Auto Detailing — Quick Quote%0AService: ${qEls.service.options[qEls.service.selectedIndex].text}%0ATotal: ${qEls.total.textContent}%0ARange: ${qEls.range.textContent}`;
+      window.location.href = `sms:+12538862669?&body=${text}`;
+    });
+
+    // Initial calc
+    calcQuote();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96bc3921e3d1acc9',t:'MTc1NDYyNjg0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
